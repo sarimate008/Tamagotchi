@@ -1,0 +1,229 @@
+﻿<Window x:Class="Tamagochi.Game"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Tamagochi"
+        mc:Ignorable="d"
+        Title="Game"
+        Height="768"
+        Width="1024"
+        Background="#F4F1EC"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style x:Key="RoomButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="16">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BedroomButtonStyle" TargetType="Button" BasedOn="{StaticResource RoomButtonStyle}">
+            <Setter Property="Background" Value="#B98B62"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#A9784F"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#946746"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="KitchenButtonStyle" TargetType="Button" BasedOn="{StaticResource RoomButtonStyle}">
+            <Setter Property="Background" Value="#E8A84E"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#D89535"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#C9841F"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="GardenButtonStyle" TargetType="Button" BasedOn="{StaticResource RoomButtonStyle}">
+            <Setter Property="Background" Value="#6FBF73"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#5EAD62"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#4C9950"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="BackButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="#E57373"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="16">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#D85C5C"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#C94B4B"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="160"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="80"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Grid.Column="1"
+                Background="#FFFFFF"
+                CornerRadius="12"
+                Padding="15"
+                Margin="20"
+                HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal">
+
+                <StackPanel Margin="10,0">
+                    <TextBlock Text="🍗 Hunger"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                    <ProgressBar Maximum="10"
+                                 Value="{Binding HungerValue, Mode=OneWay}"
+                                 Width="120"
+                                 Height="14"
+                                 Foreground="#E57373"/>
+                </StackPanel>
+
+                <StackPanel Margin="10,0">
+                    <TextBlock Text="💧 Thirst"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                    <ProgressBar Maximum="10"
+                                 Value="{Binding ThirstValue, Mode=OneWay}"
+                                 Width="120"
+                                 Height="14"
+                                 Foreground="#64B5F6"/>
+                </StackPanel>
+
+                <StackPanel Margin="10,0">
+                    <TextBlock Text="💤 Sleep"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                    <ProgressBar Maximum="10"
+                                 Value="{Binding SleepValue, Mode=OneWay}"
+                                 Width="120"
+                                 Height="14"
+                                 Foreground="#9575CD"/>
+                </StackPanel>
+
+                <StackPanel Margin="10,0">
+                    <TextBlock Text="😊 Happiness"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                    <ProgressBar Maximum="10"
+                                 Value="{Binding HappinessValue, Mode=OneWay}"
+                                 Width="120"
+                                 Height="14"
+                                 Foreground="#FFD54F"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Age " FontWeight="Bold" FontSize="16"/>  
+                    <TextBlock Text="{Binding AgeValue, Mode=OneWay}" FontWeight="ExtraBold" FontSize="18"/>
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="0"
+                Grid.Row="1"
+                Margin="10,15,10,10"
+                Background="#F8F3EB"
+                CornerRadius="22"
+                BorderBrush="#DDD2C5"
+                BorderThickness="2"
+                Padding="10"
+                VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="Rooms"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Foreground="#2E3A59"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,14"/>
+
+                <Button Content="Bedroom"
+                        Click="Bedroom_Click"
+                        Style="{StaticResource BedroomButtonStyle}"/>
+
+                <Button Content="Kitchen"
+                        Click="Kitchen_Click"
+                        Style="{StaticResource KitchenButtonStyle}"/>
+
+                <Button Content="Garden"
+                        Click="Garden_Click"
+                        Style="{StaticResource GardenButtonStyle}"/>
+            </StackPanel>
+        </Border>
+
+        <Button Grid.Row="2"
+                Grid.Column="0"
+                x:Name="BackBtn"
+                Click="BackBtn_Click"
+                Content="Back"
+                Margin="18,0,0,18"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Style="{StaticResource BackButtonStyle}"/>
+
+        <ContentControl Grid.Column="1"
+                        Grid.Row="1"
+                        x:Name="MainContent">
+            <Grid>
+                <Image Source="pack://application:,,,/Tamagochi;component/Assets/RoomAssets/room_image.png"
+                       Stretch="UniformToFill"/>
+
+                <Image x:Name="PetImage"
+                       Width="140"
+                       Height="140"
+                       VerticalAlignment="Bottom"
+                       Margin="0,0,0,40"/>
+            </Grid>
+        </ContentControl>
+    </Grid>
+</Window>
