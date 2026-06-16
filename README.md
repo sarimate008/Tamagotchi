@@ -1,4 +1,4 @@
-# Borsodi Bakuganok - Tamagotchi
+#Tamagotchi
 
 ## Rövid bemutató
 Ez a program egy interaktív virtuális kisállatot szimulál. A felhasználó feladata gondoskodni róla, figyelni az állapotát, etetni, itatni és játszani vele. A kisállat korától és állapotától függően különböző tevékenységeket végez.
